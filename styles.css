@@ -1,0 +1,25 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* primary font color */
+:root {
+  --primary-font: system-ui;
+}
+
+/* center container */
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* color-ftsize-weight */
+#time {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgb(222, 29, 106);
+  font-family: var(--primary-font);
+}
