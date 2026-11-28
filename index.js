@@ -26,14 +26,20 @@ startBtn.addEventListener('click', () => {
     // Start the timer
     intervalID = setInterval(() => {
         milliseconds++;
-        time.textContent = `00:00:${String(milliseconds).padStart(2, '0')}`;
+        time.textContent =  `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(milliseconds).padStart(2, '0')}`
         if(milliseconds === 100){
-            seconds = seconds + 1;
+            seconds += 1;
             milliseconds = 0;
         }
         // update seconds
         if(seconds > 0){
-             time.textContent = `00:${String(seconds).padStart(2, '0')}:${String(milliseconds).padStart(2, '0')}`;
+             time.textContent =  `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(milliseconds).padStart(2, '0')}`
+        }
+        if(seconds >= 60){
+            seconds = 0;
+            minutes += 1;
+            console.log(minutes)
+            time.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}:${String(milliseconds).padStart(2, '0')}`;
         }
     }, 10);
 });
